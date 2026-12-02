@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "start": "node unified-server.js",
+    "test:unified": "node --test tests/unified.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "socket.io": "^4.8.4"
+  }
+}

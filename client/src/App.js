@@ -1,6 +1,6 @@
 import React from 'react';
 import { Toaster } from 'react-hot-toast';
-import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Switch, Redirect } from 'react-router-dom';
 import { routes } from 'router';
 import NavBarContainer from 'components/common/navbar/NavBarContainer';
 import styles from './App.module.css';
@@ -26,7 +26,7 @@ function App() {
       <Router>
         <div className={styles.app}>
           <NavBarContainer />
-          <Switch>{routeItems}</Switch>
+          <Switch><Route exact path="/"><Redirect to="/T2" /></Route>{routeItems}</Switch>
         </div>
       </Router>
     </>

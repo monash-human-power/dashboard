@@ -102,3 +102,30 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
 <!-- ALL-CONTRIBUTORS-LIST:END -->
 
 This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!
+
+
+## Combined T2 Pit Wall
+
+With Node.js 22 and Yarn Classic installed, run these commands from the repository root:
+
+```sh
+npm ci --prefix video-stream-server
+yarn --cwd client install --frozen-lockfile
+NODE_OPTIONS=--openssl-legacy-provider yarn --cwd client build
+npm start
+```
+
+Open http://127.0.0.1:3001/T2. On PowerShell, set
+`$env:NODE_OPTIONS = '--openssl-legacy-provider'` before the build command.
+
+The combined server receives telemetry and serves the built dashboard.
+Run MediaMTX separately for camera playback. The server forwards WebRTC
+signalling to `MEDIAMTX_URL` (default `http://127.0.0.1:8889`). Configure
+the camera publisher and make the MediaMTX WebRTC media endpoint reachable
+by the browser.
+
+The combined server listens on loopback by default. For a shared deployment,
+put it behind HTTPS and configure `TELEMETRY_TOKEN`, `CAMERA_AGENT_TOKEN`, and
+`PIT_CREW_CODE` with deployment-specific values. Set `TELEMETRY_DATA_DIR` to a
+persistent directory if needed. The original backend is available through
+`yarn server-start`.

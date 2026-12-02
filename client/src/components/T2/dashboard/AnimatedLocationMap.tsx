@@ -37,7 +37,7 @@ interface GPSPayload {
 }
 
 const SERVER_URL =
-  process.env.REACT_APP_T2_SERVER_URL || 'http://localhost:3001';
+  process.env.REACT_APP_T2_SERVER_URL || '';
 
 function isValidLocation(lat: number, long: number): boolean {
   return (
@@ -134,9 +134,9 @@ export default function AnimatedLocationMap(): JSX.Element {
       console.log('[T2 GPS] Connected to server');
     };
 
-    events.addEventListener('gps', (event: MessageEvent) => {
+    events.addEventListener('gps', (event: Event) => {
       try {
-        const gps: GPSPayload = JSON.parse(event.data);
+        const gps: GPSPayload = JSON.parse((event as MessageEvent).data);
 
         if (
           gps.type !== 'gps' ||
@@ -211,6 +211,7 @@ export default function AnimatedLocationMap(): JSX.Element {
       </div>
       <LocationMap
         compactRendering
+        followCurrentLocation={!session}
         series={locationHistory}
         checkpoints={checkpoints}
         binCount={7}

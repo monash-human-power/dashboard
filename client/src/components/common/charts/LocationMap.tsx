@@ -41,6 +41,7 @@ export interface LocationMapProps {
   showDirectionCues?: boolean;
   arrowEvery?: number;
   compactRendering?: boolean;
+  followCurrentLocation?: boolean;
   onMapClick?: (lat: number, long: number) => void;
   checkpoints?: { lat: number; long: number; label: string }[];
 }
@@ -211,6 +212,7 @@ export default function LocationMap({
   showDirectionCues = true,
   arrowEvery = 60,
   compactRendering = false,
+  followCurrentLocation = false,
   onMapClick,
   checkpoints = [],
 }: LocationMapProps): JSX.Element {
@@ -218,7 +220,10 @@ export default function LocationMap({
   const initialLocation = bikeHistory[0];
   const currentLocation = bikeHistory[bikeHistory.length - 1];
 
-  const center: LatLngTuple = LOCATIONS.CASEY_FIELDS;
+  const center: LatLngTuple =
+    followCurrentLocation && currentLocation
+      ? currentLocation
+      : LOCATIONS.CASEY_FIELDS;
 
   // 1) Segment speeds
   const segmentSpeeds = useMemo<number[]>(() => {

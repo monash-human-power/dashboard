@@ -76,3 +76,6 @@ server/.env
 
 # next.js build output
 .next
+
+/video-stream-server/telemetry-data/
+/video-stream-server/.env
